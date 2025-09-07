@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar" class="sign_up_body">
+  <head class="sign_up_head">
+    <meta charset="UTF-8" class="sign_up_meta" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" class="sign_up_meta_viewport" />
+    <title class="sign_up_title">خطوات التسجيل الأكاديمية</title>
+    <link rel="stylesheet" href="style.css" class="sign_up_link_stylesheet" />
+    <script src="https://cdn.tailwindcss.com" class="sign_up_script"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      class="sign_up_font_awesome"
+    />
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Cairo&display=swap");
+
+      body {
+        font-family: "Cairo", sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(135deg, #1a2a4f, #23a095);
+      }
+
+      .faq-item {
+        background-color: #f1f3f2;
+        padding: 1.5rem;
+        border-radius: 1rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        text-align: right;
+        transition: all 0.3s ease;
+      }
+
+      .faq-item:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      .faq-item h4 {
+        color: #23a095;
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .faq-item p {
+        color: #4a4a4a;
+        display: none;
+        font-size: 1rem;
+      }
+
+      .faq-item.open p {
+        display: block;
+      }
+
+      .faq-item.open h4 {
+        color: #1a2a4f;
+      }
+
+      .footer-links a {
+        color: #f1f3f2;
+        text-decoration: underline;
+        transition: color 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: #23a095;
+      }
+
+    </style>
+
+  </head>
+  <body class="sign_up_body_content bg-gray-100">
+    <!-- Header -->
+    <header class="sign_up_header gradient-bg text-white shadow-lg sticky top-0 z-50">
+      <div class="sign_up_container container mx-auto flex justify-center p-4">
+        <h1 class="sign_up_header_title text-2xl font-bold text-white">خطوات التسجيل الاكاديمي</h1>
+      </div>
+    </header>
+
+    <!-- FAQ Section -->
+    <section class="py-16 bg-white text-center">
+      <h3 class="text-3xl font-bold text-[#1A2A4F] mb-8">التسجيل الاكاديمي</h3>
+      <div class="max-w-4xl mx-auto px-4 space-y-4">
+        <!-- خطوة 1: تعبئة البيانات الشخصية -->
+        <div class="faq-item" onclick="toggleAnswer(this)">
+          <h4>الخطوة 1: تعبئة البيانات الشخصية</h4>
+          <p>أولاً، يجب عليك ملء بياناتك الشخصية بشكل صحيح في النموذج المخصص. تأكد من تضمين جميع التفاصيل المطلوبة مثل الاسم، العنوان، ورقم الهاتف.</p>
+        </div>
+
+        <!-- خطوة 2: تحميل المستندات المطلوبة -->
+        <div class="faq-item" onclick="toggleAnswer(this)">
+          <h4>الخطوة 2: تحميل المستندات المطلوبة</h4>
+          <p>بعد تعبئة البيانات، يجب عليك تحميل المستندات الأكاديمية المطلوبة مثل شهادة الثانوية العامة، صورة من الهوية، وأي مستندات أخرى مطلوبة حسب البرنامج الدراسي.</p>
+        </div>
+
+        <!-- خطوة 3: دفع الرسوم -->
+        <div class="faq-item" onclick="toggleAnswer(this)">
+          <h4>الخطوة 3: دفع الرسوم</h4>
+          <p>يجب دفع الرسوم الدراسية عبر القنوات المتاحة مثل الدفع الإلكتروني أو التحويل البنكي. يمكنك الاطلاع على التفاصيل في موقع الجامعة.</p>
+        </div>
+
+        <!-- خطوة 4: اختبار القبول -->
+        <div class="faq-item" onclick="toggleAnswer(this)">
+          <h4>الخطوة 4: اختبار القبول</h4>
+          <p>بعض البرامج قد تتطلب اجتياز اختبار قبول. تأكد من مراجعة متطلبات البرنامج المحدد واستعد للاختبار في الوقت المحدد.</p>
+        </div>
+
+        <!-- خطوة 5: مقابلة شخصية (إذا لزم الأمر) -->
+        <div class="faq-item" onclick="toggleAnswer(this)">
+          <h4>الخطوة 5: مقابلة شخصية (إذا لزم الأمر)</h4>
+          <p>قد تتطلب بعض البرامج الأكاديمية إجراء مقابلة شخصية. سيتم إرسال تفاصيل المقابلة عبر البريد الإلكتروني في حال كان هذا مطلوبًا.</p>
+        </div>
+
+        <!-- خطوة 6: التحقق من القبول -->
+        <div class="faq-item" onclick="toggleAnswer(this)">
+          <h4>الخطوة 6: التحقق من القبول</h4>
+          <p>بعد إتمام كافة الإجراءات السابقة، ستتلقى إشعارًا من الجامعة بشأن قبولك في البرنامج الأكاديمي الذي اخترته.</p>
+        </div>
+
+        <!-- خطوة 7: التسجيل النهائي -->
+        <div class="faq-item" onclick="toggleAnswer(this)">
+          <h4>الخطوة 7: التسجيل النهائي</h4>
+          <p>عند قبولك، سيتم إرسال رابط لتأكيد تسجيلك النهائي في الجامعة. ستحتاج إلى دفع أي رسوم إضافية إذا لزم الأمر.</p>
+        </div>
+      </div>
+      
+    </section>
+    <script>
+      function toggleAnswer(element) {
+        element.classList.toggle("open");
+      }
+    </script>
+  </body>
+</html>

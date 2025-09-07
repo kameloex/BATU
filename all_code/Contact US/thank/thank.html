@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BATU - Request Under Review</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ["Cairo", "sans-serif"],
+                    },
+                    keyframes: {
+                        fadeIn: { "0%": { opacity: "0" }, "100%": { opacity: "1" } },
+                        scaleIn: {
+                            "0%": { transform: "scale(0.8)", opacity: "0" },
+                            "100%": { transform: "scale(1)", opacity: "1" },
+                        },
+                        glow: {
+                            "0%": { boxShadow: "0 0 0 rgba(59, 184, 168, 0)" },
+                            "100%": { boxShadow: "0 0 12px 6px rgba(59, 184, 168, 0.6)" },
+                        },
+                        underline: {
+                            "0%": { transform: "scaleX(0)" },
+                            "100%": { transform: "scaleX(1)" },
+                        },
+                        slideIn: {
+                            "0%": { transform: "translateY(50px)", opacity: "0" },
+                            "100%": { transform: "translateY(0)", opacity: "1" },
+                        },
+                    },
+                    animation: {
+                        fadeIn: "fadeIn 0.5s ease-out forwards",
+                        scaleIn: "scaleIn 0.4s ease-out forwards",
+                        glow: "glow 0.4s ease-out forwards",
+                        underline: "underline 0.4s ease-out forwards",
+                        slideIn: "slideIn 0.8s ease-out forwards",
+                    },
+                },
+            },
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+        /* Navbar Styles */
+        .button-pressed:hover {
+            box-shadow: 0 0 15px 5px rgba(35, 160, 149, 0.6),
+                0 0 20px 5px rgba(35, 160, 149, 0.6);
+            border-bottom: 3px solid #23a095;
+        }
+
+        .nav-button {
+            background-color: white;
+            color: #1a2a4f;
+            border: 2px solid #1a2a4f;
+            font-size: 12px;
+            border-radius: 9999px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-button:hover {
+            background-color: #1a2a4f;
+            color: white;
+        }
+
+        .nav-button:active {
+            background-color: #23a095;
+            color: white;
+        }
+
+        .navbar-item {
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            transition: all 0.4s ease;
+            position: relative;
+            display: inline-block;
+        }
+
+        .navbar-item:hover {
+            color: #d1e8e2;
+            transform: translateY(-2px) scale(1.05);
+            animation: glow 0.4s ease-out forwards;
+        }
+
+        .navbar-item::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: 0;
+            right: 0;
+            background-color: #23a095;
+            transform: scaleX(0);
+            transform-origin: bottom right;
+            transition: transform 0.4s ease-out;
+        }
+
+        .navbar-item:hover::after {
+            transform: scaleX(1);
+            animation: underline 0.4s ease-out forwards;
+        }
+
+        #servicesMenu .navbar-item {
+            color: #1a2a4f;
+        }
+
+        #servicesMenu .navbar-item:hover {
+            color: #23a095;
+            transform: translateY(-2px) scale(1.05);
+            animation: glow 0.4s ease-out forwards;
+        }
+
+        #servicesMenu .navbar-item::after {
+            background-color: #23a095;
+        }
+
+        #mobileServicesMenu {
+            background: linear-gradient(225deg, #1a2a4f, #23a095);
+            position: absolute;
+            width: 100%;
+        }
+
+        #mobileServicesMenu .navbar-item {
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+        }
+
+        #mobileServicesMenu .navbar-item:hover {
+            color: #d1e8e2;
+            transform: translateY(-2px) scale(1.05);
+            animation: glow 0.4s ease-out forwards;
+        }
+
+        #mobileServicesMenu .navbar-item::after {
+            background-color: #23a095;
+        }
+
+        #popupMenu {
+            background: white;
+        }
+
+        #popupMenu .navbar-item {
+            font-size: 20px;
+            color: #1a2a4f;
+            display: block;
+            padding: 12px 20px;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        #popupMenu .navbar-item:hover {
+            color: #23a095;
+            transform: translateY(-2px) scale(1.05);
+            animation: glow 0.4s ease-out forwards;
+        }
+
+        #popupMenu .navbar-item::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: 0;
+            right: 0;
+            background-color: #23a095;
+            transform: scaleX(0);
+            transform-origin: bottom right;
+            transition: transform 0.4s ease-out;
+        }
+
+        #popupMenu .navbar-item:hover::after {
+            transform: scaleX(1);
+            animation: underline 0.4s ease-out forwards;
+        }
+
+        @media (max-width: 767px) {
+            #popupMenu {
+                background: linear-gradient(225deg, #1a2a4f, #23a095);
+            }
+
+            #popupMenu .navbar-item {
+                font-size: 18px;
+                color: white;
+                padding: 10px 15px;
+                display: block;
+                position: relative;
+            }
+
+            #popupMenu .navbar-item:hover {
+                color: #d1e8e2;
+                transform: translateY(-2px) scale(1.05);
+                animation: glow 0.4s ease-out forwards;
+            }
+
+            #popupMenu .navbar-item::after {
+                content: "";
+                position: absolute;
+                width: 100%;
+                height: 2px;
+                bottom: 0;
+                right: 0;
+                background-color: #23a095;
+                transform: scaleX(0);
+                transform-origin: bottom right;
+                transition: transform 0.4s ease-out;
+            }
+
+            #popupMenu .navbar-item:hover::after {
+                transform: scaleX(1);
+                animation: underline 0.4s ease-out forwards;
+            }
+        }
+
+        /* Header and Navbar Gradient */
+        .bg-custom-gradient {
+            background: linear-gradient(135deg, #23a095 0%, #1a2a4f 100%);
+            animation: gradientFlow 8s ease-in-out infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes gradientFlow {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Image and Text Styles */
+        .review-image {
+            max-width: 90%;
+            height: auto;
+            box-shadow: 0 4px 12px rgba(35, 160, 149, 0.3);
+            /* Softer turquoise shadow for logo-like effect */
+            margin: 0 auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .review-image:hover {
+            transform: scale(1.05);
+        }
+
+        .review-text-container {
+            display: inline-block;
+            font-family: "Cairo", sans-serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: #23a095;
+            text-align: center;
+            margin-top: 2rem;
+            line-height: 1.5;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            padding: 1rem;
+            box-shadow: 0 8px 16px rgba(35, 160, 149, 0.4);
+        }
+
+        @media (max-width: 640px) {
+            .review-image {
+                max-width: 95%;
+            }
+
+            .review-text-container {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 font-sans relative">
+    <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden z-40"></div>
+
+    <!-- Navbar -->
+    <nav class="bg-custom-gradient fixed top-0 w-full shadow-md z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+            <!-- Right: Login and Language Buttons -->
+            <div class="flex items-center gap-3 animate-fadeIn">
+                <button class="nav-button flex items-center px-5 py-2 text-[14px]">
+                    <span class="relative z-10">Log In</span>
+                </button>
+                <button id="languageButton" class="nav-button flex items-center px-2 py-1">
+                    <span id="languageIcon" class="text-lg mr-1">🇪🇬</span>
+                    <span id="languageText" class="text-xs">العربية</span>
+                </button>
+            </div>
+            <!-- Center: Links -->
+            <div class="hidden md:flex items-center gap-4 animate-fadeIn">
+                <div class="relative">
+                    <button id="servicesButton" class="navbar-item flex items-center">
+                        Services
+                        <svg class="ml-2 w-4 h-4 transform transition-transform duration-300" id="arrowIcon" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </button>
+                    <div id="servicesMenu"
+                        class="absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-lg hidden flex-col py-2 animate-fadeIn">
+                        <a href="../../ABOUT US/ABOUT US/About us.html" class="block navbar-item px-4 py-2 text-gray-700 hover:bg-blue-100 transition">About
+                            Us</a>
+                        <a href="../contact.html"
+                            class="block navbar-item px-4 py-2 text-gray-700 hover:bg-blue-100 transition">Contact
+                            Us</a>
+                    </div>
+                </div>
+                <a href="../../Child Uni/child.html" class="navbar-item">Children's University</a>
+                <a href="#" class="navbar-item">Projects</a>
+                <a href="../../News&Events/News&Events.html" class="navbar-item">News</a>
+                <a href="../../student/student.html" class="navbar-item">Students</a>
+                <a href="#" class="navbar-item">Colleges</a>
+                <a href="../../../index.html" class="navbar-item">Home</a>
+            </div>
+            <!-- Left: Logo and Mobile Menu Button -->
+            <div class="flex items-center gap-4 animate-fadeIn">
+                <a href="#">
+                    <img class="h-10 w-auto hover:scale-110 transition-transform duration-300" src="batu.jpg"
+                        alt="Logo" />
+                </a>
+                <div class="md:hidden">
+                    <button id="menuButton" class="text-white focus:outline-none">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Popup Menu -->
+    <div id="popupMenu"
+        class="fixed top-20 right-6 left-6 bg-white rounded-lg shadow-lg p-6 flex-col gap-4 hidden z-50 animate-scaleIn">
+        <a href="../../../index.html" class="navbar-item block mb-2">Home</a>
+        <a href="#" class="navbar-item block mb-2">Colleges</a>
+        <a href="../../student/student.html" class="navbar-item block mb-2">Students</a>
+        <a href="../../News&Events/News&Events.html" class="navbar-item block mb-2">News</a>
+        <a href="#" class="navbar-item block mb-2">Projects</a>
+        <a href="../../Child Uni/child.html" class="navbar-item block mb-2">Children's University</a>
+        <div class="relative">
+            <button id="mobileServicesButton" class="navbar-item flex items-center mb-2">
+                Services
+                <svg class="ml-2 w-4 h-4 transform transition-transform duration-300" id="mobileArrowIcon" fill="none"
+                    stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </button>
+            <div id="mobileServicesMenu"
+                class="w-full bg-gradient-to-br from-[#1a2a4f] to-[#23a095] rounded-lg shadow-lg hidden flex-col py-2 animate-fadeIn">
+                <a href="../../ABOUT US/ABOUT US/About us.html" class="block navbar-item px-4 py-2 text-white hover:text-[#d1e8e2] transition">About Us</a>
+                <a href="../contact.html" class="block navbar-item px-4 py-2 text-white hover:text-[#d1e8e2] transition">Contact
+                    Us</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="pt-24 pb-24 text-center">
+        <img src="thank-removebg-preview.png" alt="thank" class="review-image animate-slideIn" />
+        <div class="review-text-container animate-slideIn">
+            Your request is now under review. Follow up with us on your email
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Language Toggle
+        const langButton = document.getElementById("languageButton");
+        const langText = document.getElementById("languageText");
+        const langIcon = document.getElementById("languageIcon");
+        langButton.addEventListener("click", () => {
+            if (langText.textContent.trim() === "العربية") {
+                langText.textContent = "English";
+                langIcon.textContent = "🇬🇧";
+            } else {
+                langText.textContent = "العربية";
+                langIcon.textContent = "🇪🇬";
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuButton = document.getElementById("menuButton");
+        const popupMenu = document.getElementById("popupMenu");
+        const overlay = document.getElementById("overlay");
+        let menuOpen = false;
+        menuButton.addEventListener("click", () => {
+            menuOpen = !menuOpen;
+            if (menuOpen) {
+                popupMenu.classList.remove("hidden");
+                overlay.classList.remove("hidden");
+            } else {
+                popupMenu.classList.add("hidden");
+                overlay.classList.add("hidden");
+            }
+        });
+
+        // Hide Mobile Menu on Resize
+        window.addEventListener("resize", () => {
+            if (
+                window.innerWidth >= 768 &&
+                !popupMenu.classList.contains("hidden")
+            ) {
+                popupMenu.classList.add("hidden");
+                overlay.classList.add("hidden");
+                menuOpen = false;
+            }
+        });
+
+        // Desktop Services Menu
+        const servicesButton = document.getElementById("servicesButton");
+        const servicesMenu = document.getElementById("servicesMenu");
+        const arrowIcon = document.getElementById("arrowIcon");
+
+        servicesButton.addEventListener("click", () => {
+            servicesMenu.classList.toggle("hidden");
+            arrowIcon.classList.toggle("rotate-180");
+        });
+
+        // Mobile Services Menu
+        const mobileServicesButton = document.getElementById(
+            "mobileServicesButton"
+        );
+        const mobileServicesMenu = document.getElementById("mobileServicesMenu");
+        const mobileArrowIcon = document.getElementById("mobileArrowIcon");
+        mobileServicesButton.addEventListener("click", () => {
+            mobileServicesMenu.classList.toggle("hidden");
+            mobileArrowIcon.classList.toggle("rotate-180");
+        });
+    </script>
+</body>
+</html>

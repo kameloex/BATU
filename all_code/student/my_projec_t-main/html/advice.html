@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Cairo&display=swap");
+
+      body {
+        font-family: "Cairo", sans-serif;
+        scroll-behavior: smooth;
+        margin: 0;
+        padding: 0;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(135deg, #1a2a4f, #23a095);
+        color: #fff;
+      }
+
+      .gradient-bg h1,
+      .gradient-bg h2,
+      .gradient-bg h3,
+      .gradient-bg p,
+      .gradient-bg span {
+        color: #fff !important;
+      }
+
+      .hero-message {
+        background-color: #23a095;
+        color: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        font-size: 1.2rem;
+        font-weight: bold;
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto;
+        transform: translateY(50px);
+        animation: slideUp 1s ease-out forwards, moveUpDown 2s ease-in-out infinite;
+      }
+
+      @keyframes slideUp {
+        0% {
+          transform: translateY(50px);
+          opacity: 0;
+        }
+        100% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      @keyframes moveUpDown {
+        0%, 100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .hero-message {
+          padding: 15px;
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100">
+
+    <!-- Header -->
+    <header class="gradient-bg shadow-lg sticky top-0 z-50">
+      <div class="container mx-auto flex justify-center p-4">
+        <h1 class="text-2xl font-bold">أهم النصائح للطلبة الجدد</h1>
+      </div>
+    </header>
+
+    <!-- FAQ Section -->
+    <section class="py-16 bg-white text-center">
+      <div class="hero-message">
+        <h2 class="text-lg sm:text-xl font-extrabold mb-2">"مرحبًا بك في دليلك الجامعي"!</h2>
+        <p class="text-xl text-white mb-4">
+          أهلاً وسهلاً بكم في رحلتكم الأكاديمية! إليكم بعض النصائح التي ستساعدكم في التكيف مع الحياة الجامعية وتحقيق النجاح:
+        </p>
+      </div>
+      <div class="max-w-4xl mx-auto px-4 space-y-4">
+
+    <!-- Tips Section -->
+    <div class="px-6 py-4 max-w-3xl mx-auto space-y-4">
+      <div class="bg-white p-6 rounded-lg shadow-lg transform transition duration-500 hover:scale-105 hover:shadow-2xl">
+        <h3 class="text-lg font-semibold text-gray-700 mb-2">تنظيم الوقت</h3>
+        <p class="text-gray-600">
+          إدارة الوقت بشكل جيد هي أساس التفوق. حاول تخصيص وقت للدراسة، والنشاطات الاجتماعية، والراحة. استخدم تقنيات مثل جدول الأعمال أو التطبيقات التي تساعدك في تنظيم وقتك.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-lg shadow-lg transform transition duration-500 hover:scale-105 hover:shadow-2xl">
+        <h3 class="text-lg font-semibold text-gray-700 mb-2">ابدأ مبكرًا</h3>
+        <p class="text-gray-600">
+          لا تترك المذاكرة للمحاضرات النهائية فقط. حاول البدء في مراجعة المواد بشكل منتظم منذ بداية الفصل الدراسي حتى تتجنب الضغط قبل الامتحانات.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-lg shadow-lg transform transition duration-500 hover:scale-105 hover:shadow-2xl">
+        <h3 class="text-lg font-semibold text-gray-700 mb-2">التفاعل مع الأساتذة والزملاء</h3>
+        <p class="text-gray-600">
+          لا تتردد في طرح الأسئلة أثناء المحاضرات أو التواصل مع أساتذتك خارج الفصل. التفاعل مع الزملاء يسهم في تبادل المعرفة وتحفيزك.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-lg shadow-lg transform transition duration-500 hover:scale-105 hover:shadow-2xl">
+        <h3 class="text-lg font-semibold text-gray-700 mb-2">الاهتمام بالصحة النفسية والجسدية</h3>
+        <p class="text-gray-600">
+          الجامعة قد تكون مليئة بالتحديات، لذا من المهم أن تهتم بصحتك النفسية والجسدية. خذ فترات راحة، وابتعد عن الضغط المفرط، واهتم بنظام غذائي متوازن وممارسة الرياضة.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-lg shadow-lg transform transition duration-500 hover:scale-105 hover:shadow-2xl">
+        <h3 class="text-lg font-semibold text-gray-700 mb-2">التخطيط للمستقبل</h3>
+        <p class="text-gray-600">
+          حاول أن تحدد أهدافك الأكاديمية والمهنية منذ بداية دراستك. وضع خطة واضحة سيساعدك في اتخاذ القرارات المناسبة في كل مرحلة.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-lg shadow-lg transform transition duration-500 hover:scale-105 hover:shadow-2xl">
+        <h3 class="text-lg font-semibold text-gray-700 mb-2">استفد من الموارد المتاحة</h3>
+        <p class="text-gray-600">
+          استفد من المكتبة، الدورات الإضافية، وورش العمل التي تقدمها الجامعة. هذه الموارد يمكن أن تساعدك في تطوير مهاراتك وزيادة معرفتك.
+        </p>
+      </div>
+    </div>
+
+  </body>
+</html>

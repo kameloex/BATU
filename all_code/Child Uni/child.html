@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BATU</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Swiper CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Cairo", "sans-serif"],
+            },
+            keyframes: {
+              fadeIn: { "0%": { opacity: "0" }, "100%": { opacity: "1" } },
+              scaleIn: {
+                "0%": { transform: "scale(0.8)", opacity: "0" },
+                "100%": { transform: "scale(1)", opacity: "1" },
+              },
+              glow: {
+                "0%": { boxShadow: "0 0 0 rgba(59, 184, 168, 0)" },
+                "100%": { boxShadow: "0 0 12px 6px rgba(59, 184, 168, 0.6)" },
+              },
+              underline: {
+                "0%": { transform: "scaleX(0)" },
+                "100%": { transform: "scaleX(1)" },
+              },
+              slideInLeft: {
+                "0%": {
+                  transform: "translateX(-100%) rotate(-5deg)",
+                  opacity: "0",
+                },
+                "100%": {
+                  transform: "translateX(0) rotate(0deg)",
+                  opacity: "1",
+                },
+              },
+              slideInRight: {
+                "0%": {
+                  transform: "translateX(100%) rotate(5deg)",
+                  opacity: "0",
+                },
+                "100%": {
+                  transform: "translateX(0) rotate(0deg)",
+                  opacity: "1",
+                },
+              },
+              gentleHover: {
+                "0%": { transform: "scale(1) translateY(0)" },
+                "100%": { transform: "scale(1.05) translateY(-5px)" },
+              },
+              float: {
+                "0%": { transform: "translateY(0)" },
+                "50%": { transform: "translateY(-10px)" },
+                "100%": { transform: "translateY(0)" },
+              },
+              buttonBounce: {
+                "0%": { transform: "translateY(20px)", opacity: "0" },
+                "60%": { transform: "translateY(-10px)", opacity: "1" },
+                "100%": { transform: "translateY(0)", opacity: "1" },
+              },
+              pulseGlow: {
+                "0%": { boxShadow: "0 0 10px rgba(59, 184, 168, 0.5)" },
+                "50%": { boxShadow: "0 0 20px rgba(59, 184, 168, 0.8)" },
+                "100%": { boxShadow: "0 0 10px rgba(59, 184, 168, 0.5)" },
+              },
+            },
+            animation: {
+              fadeIn: "fadeIn 0.5s ease-out forwards",
+              scaleIn: "scaleIn 0.4s ease-out forwards",
+              glow: "glow 0.4s ease-out forwards",
+              underline: "underline 0.4s ease-out forwards",
+              slideInLeft: "slideInLeft 1.2s ease-out forwards",
+              slideInRight: "slideInRight 1.2s ease-out forwards",
+              gentleHover: "gentleHover 0.3s ease forwards",
+              float: "float 3s ease-in-out infinite",
+              buttonBounce: "buttonBounce 0.8s ease-out forwards",
+              pulseGlow: "pulseGlow 2s ease-in-out infinite",
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Navbar Styles */
+      .button-pressed:hover {
+        box-shadow: 0 0 15px 5px rgba(35, 160, 149, 0.6),
+          0 0 20px 5px rgba(35, 160, 149, 0.6);
+        border-bottom: 3px solid #23a095;
+      }
+
+      .nav-button {
+        background-color: white;
+        color: #1a2a4f;
+        border: 2px solid #1a2a4f;
+        font-size: 12px;
+        border-radius: 9999px;
+        transition: all 0.3s ease;
+      }
+
+      .nav-button:hover {
+        background-color: #1a2a4f;
+        color: white;
+      }
+
+      .nav-button:active {
+        background-color: #23a095;
+        color: white;
+      }
+
+      .navbar-item {
+        padding: 10px 20px;
+        font-size: 16px;
+        font-weight: bold;
+        color: white;
+        transition: all 0.4s ease;
+        position: relative;
+        display: inline-block;
+      }
+
+      .navbar-item:hover {
+        color: #d1e8e2;
+        transform: translateY(-2px) scale(1.05);
+        animation: glow 0.4s ease-out forwards;
+      }
+
+      .navbar-item::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        bottom: 0;
+        right: 0;
+        background-color: #23a095;
+        transform: scaleX(0);
+        transform-origin: bottom right;
+        transition: transform 0.4s ease-out;
+      }
+
+      .navbar-item:hover::after {
+        transform: scaleX(1);
+        animation: underline 0.4s ease-out forwards;
+      }
+
+      #servicesMenu .navbar-item {
+        color: #1a2a4f;
+      }
+
+      #servicesMenu .navbar-item:hover {
+        color: #23a095;
+        transform: translateY(-2px) scale(1.05);
+        animation: glow 0.4s ease-out forwards;
+      }
+
+      #servicesMenu .navbar-item::after {
+        background-color: #23a095;
+      }
+
+      #mobileServicesMenu {
+        background: linear-gradient(225deg, #1a2a4f, #23a095);
+        position: absolute;
+        width: 100%;
+      }
+
+      #mobileServicesMenu .navbar-item {
+        color: white;
+        font-size: 10px;
+        padding: 2px 6px;
+      }
+
+      #mobileServicesMenu .navbar-item:hover {
+        color: #d1e8e2;
+        transform: translateY(-2px) scale(1.05);
+        animation: glow 0.4s ease-out forwards;
+      }
+
+      #mobileServicesMenu .navbar-item::after {
+        background-color: #23a095;
+      }
+
+      #popupMenu {
+        background: linear-gradient(225deg, #1a2a4f, #23a095);
+      }
+
+      #popupMenu .navbar-item {
+        font-size: 20px;
+        color: white;
+        display: block;
+        padding: 12px 20px;
+        position: relative;
+        transition: all 0.4s ease;
+      }
+
+      #popupMenu .navbar-item:hover {
+        color: #d1e8e2;
+        transform: translateY(-2px) scale(1.05);
+        animation: glow 0.4s ease-out forwards;
+      }
+
+      #popupMenu .navbar-item::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        bottom: 0;
+        right: 0;
+        background-color: #23a095;
+        transform: scaleX(0);
+        transform-origin: bottom right;
+        transition: transform 0.4s ease-out;
+      }
+
+      #popupMenu .navbar-item:hover::after {
+        transform: scaleX(1);
+        animation: underline 0.4s ease-out forwards;
+      }
+
+      @media (max-width: 767px) {
+        #popupMenu {
+          background: linear-gradient(225deg, #1a2a4f, #23a095);
+        }
+
+        #popupMenu .navbar-item {
+          font-size: 18px;
+          color: white;
+          padding: 10px 15px;
+          display: block;
+          position: relative;
+        }
+
+        #popupMenu .navbar-item:hover {
+          color: #d1e8e2;
+          transform: translateY(-2px) scale(1.05);
+          animation: glow 0.4s ease-out forwards;
+        }
+
+        #popupMenu .navbar-item::after {
+          content: "";
+          position: absolute;
+          width: 100%;
+          height: 2px;
+          bottom: 0;
+          right: 0;
+          background-color: #23a095;
+          transform: scaleX(0);
+          transform-origin: bottom right;
+          transition: transform 0.4s ease-out;
+        }
+
+        #popupMenu .navbar-item:hover::after {
+          transform: scaleX(1);
+          animation: underline 0.4s ease-out forwards;
+        }
+      }
+
+      /* Footer and Header Gradient */
+      .bg-custom-gradient {
+        background: linear-gradient(135deg, #23a095 0%, #1a2a4f 100%);
+        animation: gradientFlow 8s ease-in-out infinite;
+        background-size: 200% 200%;
+      }
+
+      .star-rating svg {
+        color: #3bb8a8;
+        cursor: pointer;
+        transition: color 0.3s ease, transform 0.3s ease;
+      }
+
+      .star-rating svg.active {
+        color: #3bb8a8;
+        animation: starPulse 1.2s ease-in-out infinite;
+      }
+
+      .star-rating svg:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+
+      .star-rating svg:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+
+      .star-rating svg:nth-child(4) {
+        animation-delay: 0.6s;
+      }
+
+      .star-rating svg:nth-child(5) {
+        animation-delay: 0.8s;
+      }
+
+      .slide-in {
+        opacity: 0;
+        transform: translateY(20px) scale(0.9);
+        animation: slideIn 0.8s ease-out forwards;
+      }
+
+      .slide-in-delay-1 {
+        animation-delay: 0.3s;
+      }
+
+      .slide-in-delay-2 {
+        animation-delay: 0.6s;
+      }
+
+      .slide-in-delay-3 {
+        animation-delay: 0.9s;
+      }
+
+      .hover-glow {
+        transition: transform 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .hover-glow:hover {
+        transform: scale(1.25);
+        color: #3bb8a8;
+        box-shadow: 0 0 10px rgba(59, 184, 168, 0.7);
+      }
+
+      .image-shadow {
+        box-shadow: 0 10px 20px rgba(35, 160, 149, 0.4),
+          0 10px 20px rgba(26, 42, 79, 0.4);
+      }
+
+      @keyframes gradientFlow {
+        0% {
+          background-position: 0% 50%;
+        }
+
+        50% {
+          background-position: 100% 50%;
+        }
+
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      @keyframes starPulse {
+        0%,
+        100% {
+          transform: scale(1);
+          filter: brightness(1);
+        }
+
+        50% {
+          transform: scale(1.4);
+          filter: brightness(1.5);
+        }
+      }
+
+      @keyframes slideIn {
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      /* Responsive Footer Logo */
+      .footer-logo {
+        width: 80px;
+        height: 80px;
+        transition: transform 0.3s ease;
+      }
+
+      @media (max-width: 640px) {
+        .footer-logo {
+          width: 60px;
+          height: 60px;
+        }
+
+        .footer-social-icons a {
+          padding: 0.5rem;
+        }
+
+        .footer-social-icons svg {
+          width: 1rem;
+          height: 1rem;
+        }
+      }
+
+      /* Swiper Custom Styles */
+      .swiper-slide {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: all 0.8s ease;
+        transform: scale(0.95);
+      }
+
+      .swiper-slide-active {
+        transform: scale(1);
+      }
+
+      .swiper-slide img {
+        width: 400px;
+        height: 285px;
+        object-fit: cover;
+        border-radius: 8px;
+        max-width: 400px;
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .swiper-slide img:hover {
+        animation: gentleHover 0.3s ease forwards;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Title Shadow */
+      .slider-title {
+        text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Register Button Styles */
+      .register-button {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .register-button:hover {
+        transform: scale(1.1) translateY(-5px);
+        animation: pulseGlow 2s ease-in-out infinite;
+      }
+
+      /* Custom Style for Footer Heading Borders */
+      .footer-heading-border {
+        display: inline-block;
+        border-bottom: 2px solid white;
+        padding-bottom: 4px;
+      }
+
+      /* Custom Style for Centered Heading Borders */
+      .heading-border {
+        display: inline-block;
+        border-bottom: 2px solid #23a095;
+        padding-bottom: 4px;
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-gray-100 font-sans relative min-h-screen flex flex-col"
+  >
+    <div
+      id="overlay"
+      class="fixed inset-0 bg-black bg-opacity-50 hidden z-40"
+    ></div>
+
+    <!-- Navbar -->
+    <nav class="bg-custom-gradient fixed top-0 w-full shadow-md z-50">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16"
+      >
+        <!-- Right: Login and Language Buttons -->
+        <div class="flex items-center gap-3 animate-fadeIn">
+          <button class="nav-button flex items-center px-5 py-2 text-[14px]">
+            <span class="relative z-10">Log In</span>
+          </button>
+          <button
+            id="languageButton"
+            class="nav-button flex items-center px-2 py-1"
+          >
+            <span id="languageIcon" class="text-lg mr-1">🇪🇬</span>
+            <span id="languageText" class="text-xs">العربية</span>
+          </button>
+        </div>
+        <!-- Center: Links -->
+        <div class="hidden md:flex items-center gap-4 animate-fadeIn">
+          <div class="relative">
+            <button id="servicesButton" class="navbar-item flex items-center">
+              Services
+              <svg
+                class="ml-2 w-4 h-4 transform transition-transform duration-300"
+                id="arrowIcon"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"
+                ></path>
+              </svg>
+            </button>
+            <div
+              id="servicesMenu"
+              class="absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-lg hidden flex-col py-2 animate-fadeIn"
+            >
+              <a
+                href="../ABOUT US/ABOUT US/About us.html"
+                class="block navbar-item px-4 py-2 text-gray-700 hover:bg-blue-100 transition"
+                >About Us</a
+              >
+              <a
+                href="../Contact US/contact.html"
+                class="block navbar-item px-4 py-2 text-gray-700 hover:bg-blue-100 transition"
+                >Contact Us</a
+              >
+            </div>
+          </div>
+          <a href="../Child Uni/child.html" class="navbar-item">Children's University</a>
+          <a href="../Projects/projects.html" class="navbar-item">Projects</a>
+          <a href="../News&Events/News&Events.html" class="navbar-item">News</a>
+          <a href="../student/student.html" class="navbar-item">Students</a>
+          <a href="../Faculty/faculty&department.html" class="navbar-item">Faculties & Departments</a>
+          <a href="../../index.html" class="navbar-item">Home</a>
+        </div>
+        <!-- Left: Logo and Mobile Menu Button -->
+        <div class="flex items-center gap-4 animate-fadeIn">
+          <a href="#">
+            <img
+              class="h-10 w-auto hover:scale-110 transition-transform duration-300"
+              src="batu.jpg"
+              alt="Logo"
+            />
+          </a>
+          <div class="md:hidden">
+            <button id="menuButton" class="text-white focus:outline-none">
+              <svg
+                class="w-8 h-8"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                ></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Popup Menu -->
+    <div
+      id="popupMenu"
+      class="fixed top-20 right-6 left-6 bg-custom-gradient rounded-lg shadow-lg p-6 flex-col gap-4 hidden z-50 animate-scaleIn"
+    >
+      <a href="../../index.html" class="navbar-item block mb-2">Home</a>
+      <a href="../Faculty/faculty&department.html" class="navbar-item block mb-2">Faculties & Departments</a>
+      <a href="../student/student.html" class="navbar-item block mb-2">Students</a>
+      <a href="../News&Events/News&Events.html" class="navbar-item block mb-2">News</a>
+      <a href="../Projects/projects.html" class="navbar-item block mb-2">Projects</a>
+      <a href="../Child Uni/child.html" class="navbar-item block mb-2">Children's University</a>
+      <div class="relative">
+        <button
+          id="mobileServicesButton"
+          class="navbar-item flex items-center mb-2"
+        >
+          Services
+          <svg
+            class="ml-2 w-4 h-4 transform transition-transform duration-300"
+            id="mobileArrowIcon"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M19 9l-7 7-7-7"
+            ></path>
+          </svg>
+        </button>
+        <div
+          id="mobileServicesMenu"
+          class="w-full rounded-lg shadow-lg hidden flex-col py-2 animate-fadeIn"
+        >
+          <a href="../ABOUT US/ABOUT US/About us.html" class="block navbar-item">About Us</a>
+          <a href="../Contact US/contact.html" class="block navbar-item">Contact Us</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content: Image Exactly Next to Text -->
+    <section class="flex-grow pt-24 pb-12">
+      <div class="container mx-auto px-4">
+        <div
+          class="flex flex-col md:flex-row items-center justify-center gap-8"
+        >
+          <!-- Image on the Right (for RTL) -->
+          <div class="md:w-1/3 flex justify-center">
+            <img
+              src="image (1).jpg"
+              alt="University Building"
+              class="w-full max-w-[300px] rounded-lg image-shadow animate-float"
+            />
+          </div>
+
+          <!-- Text on the Left (for RTL) -->
+          <div class="md:w-1/2 text-right animate-slideInLeft">
+            <div class="p-6 bg-white rounded-lg image-shadow">
+              <h1 class="text-4xl font-bold text-teal-600 mb-4">
+                جامعة الطفل التكنولوجية
+              </h1>
+              <p class="text-gray-800 text-lg mb-6">
+                تقدم جامعة برج العرب التكنولوجية نشاطها الصيفي المتمثل في جامعة
+                الطفل التكنولوجية لتنمية مهارات أطفالنا التكنولوجية والذهنية
+                والمعرفية والمهارية للمستويين: المستوي الأول من 7 إلي 10 سنوات
+                والمستوي الثاني من 11 إلي 15 سنة وذلك لمواكبة التطورات
+                التكنولوجية في عصرنا الحالي بحيث يتضمن برنامج التدريب الصيفي
+                الأتي:
+                <br />
+                1-أساسيات الحاسب الألي <br />2-أساسيات البرمجة<br />
+                3-برمجة الدوائر الإلكترونية والروبوتات<br />
+                4-تصميم صفحات الويب<br />
+                5-المهارات الذهنية والتفكير المنطقي <br />
+                6-لغة إنجليزية<br />
+                7-أنشطة رياضية
+              </p>
+              <p class="text-sm text-gray-600 mt-4">
+                جامعة برج العرب التكنولوجية
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sliders Section -->
+    <section class="py-12 bg-gray-100">
+      <div class="container mx-auto px-4">
+        <!-- Slider 1: Last Year's Events -->
+        <div class="flex justify-center mb-6">
+          <h2
+            class="text-3xl font-bold text-teal-700 text-center slider-title"
+          >
+            صور من فعاليات السنة السابقة
+          </h2>
+        </div>
+        <div class="swiper-container events-slider">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <div class="p-4">
+                <img
+                  src="1.pp.jpg"
+                  alt="Event 1"
+                  class="image-shadow max-w-[400px]"
+                />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="p-4">
+                <img
+                  src="2.pp.jpg"
+                  alt="Event 2"
+                  class="image-shadow max-w-[400px]"
+                />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="p-4">
+                <img
+                  src="3.pp.jpg"
+                  alt="Event 3"
+                  class="image-shadow max-w-[400px]"
+                />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="p-4">
+                <img
+                  src="4.pp.jpg"
+                  alt="Event 4"
+                  class="image-shadow max-w-[400px]"
+                />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="p-4">
+                <img
+                  src="5.pp.jpg"
+                  alt="Event 5"
+                  class="image-shadow max-w-[400px]"
+                />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="p-4">
+                <img
+                  src="6.pp.jpg"
+                  alt="Event 6"
+                  class="image-shadow max-w-[400px]"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slider 2: Student Interactions with Professors -->
+        <div class="flex justify-center mb-6 mt-12">
+          <h2
+            class="text-3xl font-bold text-teal-700 text-center slider-title"
+          >
+            صور من تفاعل الطلاب مع الدكاترة
+          </h2>
+        </div>
+        <div class="swiper-container students-slider">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <div class="p-4">
+                <img
+                  src="1.cc.jpg"
+                  alt PHOTO-2025-05-04-23-42-37.jpg
+                  class="image-shadow max-w-[400px]"
+                />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="p-4">
+                <img
+                  src="2.cc.jpg"
+                  alt="Student 2"
+                  class="image-shadow max-w-[400px]"
+                />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="p-4">
+                <img
+                  src="3.cc.jpg"
+                  alt="Student 3"
+                  class="image-shadow max-w-[400px]"
+                />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="p-4">
+                <img
+                  src="4.cc.jpg"
+                  alt="Student 4"
+                  class="image-shadow max-w-[400px]"
+                />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="p-4">
+                <img
+                  src="5.cc.jpg"
+                  alt="Student 5"
+                  class="image-shadow max-w-[400px]"
+                />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="p-4">
+                <img
+                  src="6.cc.jpg"
+                  alt="Student 6"
+                  class="image-shadow max-w-[400px]"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slider 3: Children During Workshops -->
+        <div class="flex justify-center mb-6 mt-12">
+          <h2
+            class="text-3xl font-bold text-teal-700 text-center slider-title"
+          >
+            الأطفال أثناء الورش
+          </h2>
+        </div>
+        <div class="swiper-container workshops-slider">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <div class="p-4">
+                <img
+                  src="1.ss.jpg"
+                  alt="Workshop 1"
+                  class="image-shadow max-w-[400px]"
+                />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="p-4">
+                <img
+                  src="2.ss.jpg"
+                  alt="Workshop 2"
+                  class="image-shadow max-w-[400px]"
+                />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="p-4">
+                <img
+                  src="3.ss.jpg"
+                  alt="Workshop 3"
+                  class="image-shadow max-w-[400px]"
+                />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="p-4">
+                <img
+                  src="4.ss.jpg"
+                  alt="Workshop 4"
+                  class="image-shadow max-w-[400px]"
+                />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="p-4">
+                <img
+                  src="5.ss.jpg"
+                  alt="Workshop 5"
+                  class="image-shadow max-w-[400px]"
+                />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="p-4">
+                <img
+                  src="6.ss.jpg"
+                  alt="Workshop 6"
+                  class="image-shadow max-w-[400px]"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Details Section -->
+    <section class="py-12 bg-gray-100">
+      <div class="container mx-auto px-4">
+        <div class="max-w-3xl mx-auto">
+          <h2
+            class="text-4xl font-bold text-center text-[#23a095] mb-8 slider-title"
+          >
+            تفاصيل الحدث
+          </h2>
+          <div class="p-6 bg-white rounded-lg image-shadow">
+            <div
+              class="text-center text-black text-lg font-semibold leading-relaxed space-y-6"
+            >
+              <div>
+                <h3 class="text-xl font-extrabold text-black slider-title">
+                  🔹 الموعد: متى يُقام؟
+                </h3>
+                <p>
+                  انطلقت فعاليات المبادرة رسميًا في الأسبوع الثاني من أغسطس
+                  2024، وتحديدًا يوم 12-8-2024، واستقبلت جامعة برج العرب
+                  التكنولوجية 180 طالبًا ضمن أولى دفعات البرنامج.
+                </p>
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-black slider-title">
+                  🔹 الفئات العمرية المستهدفة:
+                </h3>
+                <p>
+                  من 7 إلى 10 سنوات ✅<br />
+                  من 11 إلى 15 سنة ✅<br />
+                  تم تصميم الأنشطة لتناسب كل فئة عمرية بدقة وتحفّز مهاراتهم
+                  الفكرية والعملية.
+                </p>
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-black slider-title">
+                  🔹 البرامج المقدمة:
+                </h3>
+                <p>
+                  📘 المبادرة تشمل برامج تعليمية حديثة وممتعة، مثل:<br />
+                  - أساسيات الحاسب الآلي<br />
+                  - أساسيات البرمجة<br />
+                  - برمجة الدوائر الإلكترونية والروبوتات<br />
+                  - اللغة الإنجليزية لأغراض تقنية<br />
+                  - التفكير المنطقي وحل المشكلات<br />
+                  - تصميم صفحات الويب<br />
+                  وتحتوي المبادرة على ورش عمل تفاعلية، ومحاضرات تعليمية شيّقة،
+                  تركز على تعزيز التفكير الإبداعي والابتكاري 🎯.
+                </p>
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-black slider-title">
+                  🔹 عدد الأيام / مدة البرنامج:
+                </h3>
+                <p>
+                  يمتد البرنامج على عدة أيام متتالية، حيث يتم تنظيم الحصص
+                  والأنشطة بما يتماشى مع أعمار المشاركين وتنوع البرامج.
+                </p>
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-black slider-title">
+                  🔹 الجوائز أو شهادات الحضور:
+                </h3>
+                <p>
+                  يحصل المشاركون على شهادات حضور معتمدة من الجامعة، كما يتم
+                  تقديم أنشطة ترفيهية وتفاعلية تضيف جو من المتعة وتدعم الجانب
+                  التحفيزي عند الأطفال 🏆📜.
+                </p>
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-black slider-title">
+                  🔹 أهداف المبادرة:
+                </h3>
+                <p>
+                  - تنمية حب العلم والتكنولوجيا لدى الأطفال<br />
+                  - تعزيز القدرات الإبداعية والابتكارية<br />
+                  - خلق بيئة محفزة لاكتشاف المواهب<br />
+                  - إعداد جيل واثق في مجالات التكنولوجيا والبرمجة من سن مبكر 💡
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Register Now Button Section -->
+    <section class="py-12 bg-gray-100">
+      <div class="container mx-auto px-4 flex justify-center">
+        <a
+          href="login.html"
+          class="register-button bg-custom-gradient text-white text-xl font-bold py-4 px-8 rounded-full animate-buttonBounce image-shadow hover:shadow-lg"
+        >
+          سجل الآن
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-custom-gradient text-white py-8" dir="ltr">
+      <div
+        class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12"
+      >
+        <!-- About Section with Interactive Stars -->
+        <div class="slide-in">
+          <h3 class="text-2xl font-extrabold mb-3 pb-1">
+            <span class="footer-heading-border">About University</span>
+          </h3>
+          <p class="text-xs leading-relaxed mb-3">
+            Burg Al Arab University of Technology is a public Egyptian
+            university established by Law No. 72 of 2019. It offers practical
+            education focused on skill development to prepare students for the
+            job market
+          </p>
+          <img
+            src="batu.jpg"
+            alt="Logo"
+            class="footer-logo rounded-none hover:scale-110 transition-transform duration-300 hover-glow"
+          />
+          <div class="mt-3 flex items-center">
+            <span class="text-xs mr-2">Customer Rating:</span>
+            <div class="star-rating flex" id="starRating">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                ></path>
+              </svg>
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                ></path>
+              </svg>
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                ></path>
+              </svg>
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                ></path>
+              </svg>
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                ></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <!-- Quick Links -->
+        <div class="slide-in slide-in-delay-1">
+          <h3 class="text-2xl font-extrabold mb-3 pb-1">
+            <span class="footer-heading-border">Quick Links</span>
+          </h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="../../index.html" class="hover-glow inline-block">Home</a></li>
+            <li><a href="../Faculty/faculty&department.html" class="hover-glow inline-block">Faculties & Departments</a></li>
+            <li><a href="../student/student.html" class="hover-glow inline-block">Students</a></li>
+            <li><a href="../News&Events/News&Events.html" class="hover-glow inline-block">News</a></li>
+            <li>
+              <a href="child.html" class="hover-glow inline-block"
+                >Children's University</a
+              >
+            </li>
+            <li>
+              <a href="../Contact US/contact.html" class="hover-glow inline-block">Contact Us</a>
+            </li>
+            <li>
+              <a href="../ABOUT US/ABOUT US/About us.html" class="hover-glow inline-block">About Us</a>
+            </li>
+          </ul>
+        </div>
+        <!-- Contact Info -->
+        <div class="slide-in slide-in-delay-2">
+          <h3 class="text-2xl font-extrabold mb-3 pb-1">
+            <span class="footer-heading-border">Contact Info</span>
+          </h3>
+          <ul class="space-y-3 text-xs">
+            <li class="flex items-center hover-glow">
+              <svg
+                class="w-5 h-5 mr-2 text-[#3BB8A8]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"
+                ></path>
+              </svg>
+              <span>Alexandria_ New Borg Alarab</span>
+            </li>
+            <li class="flex items-center hover-glow">
+              <svg
+                class="w-5 h-5 mr-2 text-[#3BB8A8]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                ></path>
+              </svg>
+              <span>+201211405716</span>
+            </li>
+            <li class="flex items-center hover-glow">
+              <svg
+                class="w-5 h-5 mr-2 text-[#3BB8A8]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                ></path>
+              </svg>
+              <span>batu.mediadept@gmail.com</span>
+            </li>
+          </ul>
+        </div>
+        <!-- Social Media & Search Bar -->
+        <div class="slide-in slide-in-delay-3">
+          <h3 class="text-2xl font-extrabold mb-3 pb-1">
+            <span class="footer-heading-border">Follow Us</span>
+          </h3>
+          <div class="flex space-x-3 mb-4 footer-social-icons">
+            <a
+              href="https://www.facebook.com/share/1BbLVDPHEg/"
+              target="_blank"
+              class="p-2 bg-white text-gray-800 rounded-full hover-glow"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
+                ></path>
+              </svg>
+            </a>
+            <a
+              href="https://www.tiktok.com/@baatu900?_t=ZS-8vvTt5s0cYp&_r=1"
+              target="_blank"
+              class="p-2 bg-white text-gray-800 rounded-full hover-glow"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.81 2.89 2.89 0 01.88.13V9.34a6.34 6.34 0 00-1-.05A6.34 6.34 0 005 15.68a6.34 6.34 0 0011.34 4.01 6.34 6.34 0 002.25-8V8.68a8.28 8.28 0 004.01 2.46v-3.5a4.83 4.83 0 01-3.01-1.95z"
+                ></path>
+              </svg>
+            </a>
+            <a
+              href="https://www.linkedin.com/company/faculty-of-industry-and-energy-technology/"
+              target="_blank"
+              class="p-2 bg-white text-gray-800 rounded-full hover-glow"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"
+                ></path>
+              </svg>
+            </a>
+          </div>
+          <h3 class="text-xl font-extrabold mb-3">
+            <span class="footer-heading-border">Search Now</span>
+          </h3>
+          <div class="flex">
+            <input
+              type="text"
+              placeholder="Search the site..."
+              class="w-full p-2 text-gray-900 rounded-l-md focus:outline-none focus:ring-2 focus:ring-[#3BB8A8]"
+            />
+            <button
+              class="bg-white text-gray-800 p-2 rounded-r-md hover:bg-[#3BB8A8] hover:text-gray-900 transition-all hover-glow"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                ></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Bottom Bar -->
+      <div class="mt-8 pt-4 border-t border-white text-center text-sm">
+        <p>
+          © 2025 BATU All Rights Reserved
+          <a
+            href="#"
+            class="text-[#3BB8A8] hover:underline hover-glow inline-block"
+            >Our Team</a
+          >
+        </p>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+      // Initialize Swiper Sliders
+      document.addEventListener("DOMContentLoaded", () => {
+        // Events Slider
+        const eventsSlider = new Swiper(".events-slider", {
+          slidesPerView: 1,
+          spaceBetween: 10,
+          breakpoints: {
+            640: {
+              slidesPerView: 2,
+              spaceBetween: 25,
+            },
+            1024: {
+              slidesPerView: 3,
+              spaceBetween: 35,
+            },
+          },
+          loop: true,
+          speed: 800,
+          cssMode: false,
+          autoplay: {
+            delay: 8000,
+            disableOnInteraction: false,
+          },
+        });
+        console.log("Events Slider Initialized");
+
+        // Students Slider
+        const studentsSlider = new Swiper(".students-slider", {
+          slidesPerView: 1,
+          spaceBetween: 10,
+          breakpoints: {
+            640: {
+              slidesPerView: 2,
+              spaceBetween: 25,
+            },
+            1024: {
+              slidesPerView: 3,
+              spaceBetween: 35,
+            },
+          },
+          loop: true,
+          speed: 800,
+          cssMode: false,
+          autoplay: {
+            delay: 8000,
+            disableOnInteraction: false,
+          },
+        });
+        console.log("Students Slider Initialized");
+
+        // Workshops Slider
+        const workshopsSlider = new Swiper(".workshops-slider", {
+          slidesPerView: 1,
+          spaceBetween: 10,
+          breakpoints: {
+            640: {
+              slidesPerView: 2,
+              spaceBetween: 25,
+            },
+            1024: {
+              slidesPerView: 3,
+              spaceBetween: 35,
+            },
+          },
+          loop: true,
+          speed: 800,
+          cssMode: false,
+          autoplay: {
+            delay: 8000,
+            disableOnInteraction: false,
+          },
+        });
+        console.log("Workshops Slider Initialized");
+      });
+
+      // Language Toggle
+      const langButton = document.getElementById("languageButton");
+      const langText = document.getElementById("languageText");
+      const langIcon = document.getElementById("languageIcon");
+      langButton.addEventListener("click", () => {
+        if (langText.textContent.trim() === "العربية") {
+          langText.textContent = "English";
+          langIcon.textContent = "🇬🇧";
+        } else {
+          langText.textContent = "العربية";
+          langIcon.textContent = "🇪🇬";
+        }
+      });
+
+      // Mobile Menu Toggle
+      const menuButton = document.getElementById("menuButton");
+      const popupMenu = document.getElementById("popupMenu");
+      const overlay = document.getElementById("overlay");
+      let menuOpen = false;
+      menuButton.addEventListener("click", () => {
+        menuOpen = !menuOpen;
+        if (menuOpen) {
+          popupMenu.classList.remove("hidden");
+          overlay.classList.remove("hidden");
+        } else {
+          popupMenu.classList.add("hidden");
+          overlay.classList.add("hidden");
+        }
+      });
+
+      // Hide Mobile Menu on Resize
+      window.addEventListener("resize", () => {
+        if (
+          window.innerWidth >= 768 &&
+          !popupMenu.classList.contains("hidden")
+        ) {
+          popupMenu.classList.add("hidden");
+          overlay.classList.add("hidden");
+          menuOpen = false;
+        }
+      });
+
+      // Desktop Services Menu
+      const servicesButton = document.getElementById("servicesButton");
+      const servicesMenu = document.getElementById("servicesMenu");
+      const arrowIcon = document.getElementById("arrowIcon");
+
+      servicesButton.addEventListener("click", () => {
+        servicesMenu.classList.toggle("hidden");
+        arrowIcon.classList.toggle("rotate-180");
+      });
+
+      // Mobile Services Menu
+      const mobileServicesButton = document.getElementById(
+        "mobileServicesButton"
+      );
+      const mobileServicesMenu = document.getElementById("mobileServicesMenu");
+      const mobileArrowIcon = document.getElementById("mobileArrowIcon");
+      mobileServicesButton.addEventListener("click", () => {
+        mobileServicesMenu.classList.toggle("hidden");
+        mobileArrowIcon.classList.toggle("rotate-180");
+      });
+
+      // Interactive Star Rating
+      document.addEventListener("DOMContentLoaded", () => {
+        const stars = document.querySelectorAll("#starRating svg");
+        stars.forEach((star) => {
+          star.addEventListener("click", () => {
+            star.classList.toggle("active");
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

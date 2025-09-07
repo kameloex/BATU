@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الدورات التدريبية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo&display=swap');
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    .category-item, .course-item {
+      background-color: #f1f3f2;
+      padding: 1.5rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      cursor: pointer;
+      text-align: right;
+      transition: all 0.3s ease;
+    }
+
+    .category-item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+    }
+
+    .course-list {
+      display: none;
+      margin-top: 1rem;
+      margin-right: 1rem;
+    }
+
+    .category-item.open .course-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .course-item {
+      background-color: #ffffff;
+      padding: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 0.75rem;
+      text-align: right;
+      transition: all 0.3s ease;
+    }
+
+    .course-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .course-item a {
+      color: #23a095;
+      text-decoration: underline;
+      font-weight: bold;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body class="bg-gray-100">
+
+<!-- Header -->
+<header class="bg-[#23a095] text-white shadow-lg sticky top-0 z-50">
+  <div class="container mx-auto flex justify-center p-4">
+    <h1 class="text-2xl font-bold">الدورات التعليمية</h1>
+  </div>
+</header>
+
+<!-- Main Section -->
+<section class="py-16 bg-white text-center">
+  <h3 class="text-3xl font-bold text-[#1A2A4F] mb-8">الدورات التعليمية حسب التخصص</h3>
+  <div class="max-w-6xl mx-auto px-4 space-y-6">
+
+    <!-- Web Development Category -->
+    <div class="category-item" onclick="toggleCategory(this)">
+      <h4 class="text-xl font-semibold text-[#23a095]">تطوير الويب</h4>
+      <div class="course-list">
+        <div class="course-item">
+          <a href="https://youtube.com/playlist?list=PLDoPjvoNmBAw_t_XWUFbBX-c9MafPk9ji" target="_blank">HTML</a>
+          <span>تعلم بناء هيكل صفحات الإنترنت.</span>
+        </div>
+        <div class="course-item">
+          <a href="https://youtube.com/playlist?list=PLDoPjvoNmBAzjsz06gkzlSrlev53MGIKe" target="_blank">CSS</a>
+          <span>تصميم واجهات المستخدم.</span>
+        </div>
+        <div class="course-item">
+          <a href="https://youtube.com/playlist?list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv" target="_blank">JavaScript</a>
+          <span>برمجة التفاعلات داخل الموقع.</span>
+        </div>
+        <div class="course-item">
+          <a href="https://www.youtube.com/watch?v=dGcsHMXbSOA" target="_blank">React</a>
+          <span>إنشاء تطبيقات ويب تفاعلية.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Arduino Development Category -->
+    <div class="category-item" onclick="toggleCategory(this)">
+      <h4 class="text-xl font-semibold text-[#23a095]">تعلم الأردوينو</h4>
+      <div class="course-list">
+        <div class="course-item">
+          <a href="https://www.youtube.com/watch?v=nL34zDTPkcs" target="_blank">مقدمة إلى الأردوينو</a>
+          <span>تعرف على بيئة الأردوينو وكيفية برمجتها.</span>
+        </div>
+        <div class="course-item">
+          <a href="https://www.bing.com/videos/riverview/relatedvideo?
+          q=%d9%85%d8%b4%d8%a7%d8%b1%d9%8a%d8%b9+%d8%a7%d8%b1%d8%af%d9%88%d9%8a%d9%86%d9%88&&mid
+          =7B3A04B3140FB58EDBCD7B3A04B3140FB58EDBCD&FORM=VCGVRP" target="_blank">مشاريع أردوينو للمبتدئين</a>
+          <span>تطبيقات عملية على مشاريع بسيطة بالأردوينو.</span>
+        </div>
+        <div class="course-item">
+          <a href="https://www.youtube.com/watch?v=Kwjc3B7-1D0" target="_blank">تحكم بالأجهزة باستخدام الأردوينو</a>
+          <span>تعلم التحكم بالمحركات والحساسات عبر الأردوينو.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Artificial Intelligence Category -->
+    <div class="category-item" onclick="toggleCategory(this)">
+      <h4 class="text-xl font-semibold text-[#23a095]">تعلم الذكاء الاصطناعي (AI)</h4>
+      <div class="course-list">
+        <div class="course-item">
+          <a href="https://www.youtube.com/watch?v=JMUxmLyrhSk" target="_blank">مقدمة في الذكاء الاصطناعي</a>
+          <span>تعلم المفاهيم الأساسية في الذكاء الاصطناعي.</span>
+        </div>
+        <div class="course-item">
+          <a href="https://www.youtube.com/watch?v=aircAruvnKk" target="_blank">تعلم الآلة (Machine Learning)</a>
+          <span>أساسيات تعلم الآلة وتدريب النماذج.</span>
+        </div>
+        <div class="course-item">
+          <a href="https://www.youtube.com/watch?v=8rXD5-xhemo" target="_blank">الشبكات العصبية الاصطناعية</a>
+          <span>مقدمة في بناء شبكات عصبية باستخدام TensorFlow.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Control Systems Category -->
+    <div class="category-item" onclick="toggleCategory(this)">
+      <h4 class="text-xl font-semibold text-[#23a095]">أنظمة التحكم</h4>
+      <div class="course-list">
+        <div class="course-item">
+          <a href="https://www.youtube.com/watch?v=6s0uRKxTp7Q" target="_blank">مقدمة إلى أنظمة التحكم</a>
+          <span>تعرف على مبادئ أنظمة التحكم الكلاسيكية والحديثة.</span>
+        </div>
+        <div class="course-item">
+          <a href="https://www.youtube.com/watch?v=6jz4dOY0V1g" target="_blank">تحليل الأنظمة الديناميكية</a>
+          <span>كيفية تحليل سلوك الأنظمة والتحكم بها.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Networks Category -->
+    <div class="category-item" onclick="toggleCategory(this)">
+      <h4 class="text-xl font-semibold text-[#23a095]">الشبكات</h4>
+      <div class="course-list">
+        <div class="course-item">
+          <a href="https://www.youtube.com/watch?v=qiQR5rTSshw" target="_blank">مقدمة إلى الشبكات</a>
+          <span>مفاهيم أساسية حول عمل الشبكات والبروتوكولات.</span>
+        </div>
+        <div class="course-item">
+          <a href="https://www.youtube.com/watch?v=3QhU9jd03a0" target="_blank">أساسيات شبكات الحاسوب</a>
+          <span>تعلم الطبقات المختلفة وكيفية إرسال البيانات.</span>
+        </div>
+        <div class="course-item">
+          <a href="https://www.youtube.com/watch?v=ow7awYvWTrw" target="_blank">أساسيات شبكات سيسكو (CCNA)</a>
+          <span>مقدمة إلى شهادات CCNA وكيفية إدارة الشبكات.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- مساحة إضافية أسفل الصفحة -->
+  <div class="h-32"></div>
+
+</section>
+
+<script>
+function toggleCategory(element) {
+  element.classList.toggle('open');
+}
+</script>
+
+</body>
+</html>
+
